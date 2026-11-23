@@ -4,8 +4,7 @@ import { translate } from './i18n';
 import FragmentBlockView from './FragmentBlockView';
 import { getFragment, getFragmentsLoadError } from './fragments';
 
-// The note is looked up before the JSX: the lint rule for literal words
-// flags the key string of a `translate()` call written inside JSX here.
+/** The editor-only stand-in for a fragment the canvas cannot show. */
 const Placeholder = ({ note }: { note: string }) => (
   <div className="block-fragment block-fragment-placeholder">
     <p className="fragment-note">{note}</p>
