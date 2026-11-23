@@ -2,6 +2,13 @@
 
 ## 1.0.0a7 (unreleased)
 
+- The editor half is linted: `pnpm lint` fails on literal JSX text and on a
+  literal `aria-label`, `alt`, `placeholder` or `title`. Tests fail when a
+  sidebar word does not come from the catalog, and when the German and
+  English catalogs do not hold the same words. Pre-commit and CI run lint,
+  typecheck and the tests. The block's sidebar words and its canvas notes
+  moved into the catalog (`locales/` in `bundle-src`) with German
+  translations: they showed in English only before.
 - Update the rendering test for configurable block backgrounds: the host
   supplies the colours through CSS classes, not inline custom properties.
 - Keep compiled CSS and JavaScript out of Git diffs; the generated files

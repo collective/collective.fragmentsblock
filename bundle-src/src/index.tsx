@@ -20,6 +20,8 @@ export {
 } from './fragments';
 import { loadFragments, setFragmentsLoadError } from './fragments';
 export type { FragmentRecord } from './fragments';
+// The editor merges these into its catalog (auroraeditor's contract §1.14).
+export { locales } from './i18n';
 
 const FragmentBlockInfo = {
   id: 'fragment',

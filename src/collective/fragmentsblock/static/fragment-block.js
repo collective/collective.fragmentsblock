@@ -1,6 +1,26 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import config from "@plone/registry";
+import { getI18n } from "react-i18next";
 import { getStyleFieldDefinitionsFromRegistry } from "@plone/helpers";
+const fragmentsblock$1 = { "fieldset": { "default": "Standard" }, "field": { "fragment": "Fragment", "fragment_hint": "Ein registriertes Design-Fragment, das unverändert ausgegeben wird.", "block_width": "Blockbreite", "background": "Hintergrund" }, "choose_fragment": "— Fragment wählen —", "note": { "none_chosen": "Wählen Sie in den Block-Einstellungen ein Fragment.", "load_failed": "Die Fragmentliste konnte nicht vom Server geladen werden, daher kann dieses Fragment hier nicht angezeigt werden. Laden Sie die Seite neu, um es erneut zu versuchen; die veröffentlichte Seite ist nicht betroffen.", "not_registered": "Das Fragment „{{id}}“ ist nicht registriert — sein Add-on wurde möglicherweise deinstalliert. Die veröffentlichte Seite zeigt hier nichts an." } };
+const de = {
+  fragmentsblock: fragmentsblock$1
+};
+const fragmentsblock = { "fieldset": { "default": "Default" }, "field": { "fragment": "Fragment", "fragment_hint": "A registered design fragment, rendered as-is.", "block_width": "Block width", "background": "Background" }, "choose_fragment": "— Choose a fragment —", "note": { "none_chosen": "Choose a fragment in the block settings.", "load_failed": "The fragment list could not be loaded from the server, so this fragment cannot be shown here. Reload the page to try again; the published page is not affected.", "not_registered": "The fragment “{{id}}” is not registered — its add-on may be uninstalled. The published page renders nothing here." } };
+const en = {
+  fragmentsblock
+};
+const locales = { de, en };
+function english(key) {
+  const found = key.split(".").reduce((node, part) => node?.[part], en);
+  return typeof found === "string" ? found : key;
+}
+const filledIn = (words, values) => words.replace(/\{\{(\w+)\}\}/g, (slot, name) => values[name] ?? slot);
+function translate(key, values = {}) {
+  const fallback = filledIn(english(key), values);
+  const options = { ...values, defaultValue: fallback, interpolation: { escapeValue: false } };
+  return getI18n()?.t(key, options) ?? fallback;
+}
 const FRAGMENT_UTILITY_TYPE = "collective.fragmentsblock.fragment";
 const FRAGMENT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 function registerFragment(config2, record) {
@@ -111,13 +131,17 @@ const FragmentBlockView = ({ data }) => {
     }
   );
 };
+const Placeholder = ({ note }) => /* @__PURE__ */ jsx("div", { className: "block-fragment block-fragment-placeholder", children: /* @__PURE__ */ jsx("p", { className: "fragment-note", children: note }) });
 const FragmentBlockEdit = (props) => {
   const { data } = props;
   if (!data.fragment) {
-    return /* @__PURE__ */ jsx("div", { className: "block-fragment block-fragment-placeholder", children: /* @__PURE__ */ jsx("p", { className: "fragment-note", children: "Choose a fragment in the block settings." }) });
+    return /* @__PURE__ */ jsx(Placeholder, { note: translate("fragmentsblock.note.none_chosen") });
   }
   if (!getFragment(config, data.fragment)) {
-    return /* @__PURE__ */ jsx("div", { className: "block-fragment block-fragment-placeholder", children: /* @__PURE__ */ jsx("p", { className: "fragment-note", children: getFragmentsLoadError() ? "The fragment list could not be loaded from the server, so this fragment cannot be shown here. Reload the page to try again; the published page is not affected." : `The fragment “${String(data.fragment)}” is not registered — its add-on may be uninstalled. The published page renders nothing here.` }) });
+    const note = getFragmentsLoadError() ? translate("fragmentsblock.note.load_failed") : translate("fragmentsblock.note.not_registered", {
+      id: String(data.fragment)
+    });
+    return /* @__PURE__ */ jsx(Placeholder, { note });
   }
   return /* @__PURE__ */ jsx(FragmentBlockView, { ...props, isEditMode: true });
 };
@@ -140,14 +164,14 @@ const FragmentIcon = (props) => /* @__PURE__ */ jsxs(
     ]
   }
 );
-const BLOCK_WIDTH_FIELD = {
-  title: "Block width",
+const blockWidthField = () => ({
+  title: translate("fragmentsblock.field.block_width"),
   widget: "width",
   // The width nodes already render at when they carry none, so adding the
   // control leaves every existing fragment block exactly where it was.
   default: "default",
   styleField: true
-};
+});
 const BACKGROUND_FIELD_NAME = "backgroundColor";
 function backgroundField(data) {
   const definitions = getStyleFieldDefinitionsFromRegistry(
@@ -159,7 +183,7 @@ function backgroundField(data) {
   const choices = definitions.filter((definition) => typeof definition?.name === "string").map((definition) => [definition.name, definition.label || definition.name]);
   if (!choices.length) return null;
   return {
-    title: "Background",
+    title: translate("fragmentsblock.field.background"),
     choices,
     // Only the conventional neutral slot may be a default; anything else
     // would paint every fragment block ever inserted. A palette without
@@ -173,20 +197,20 @@ function FragmentSchema(args) {
   const fields = ["fragment", "blockWidth"];
   const properties = {
     fragment: {
-      title: "Fragment",
-      description: "A registered design fragment, rendered as-is.",
+      title: translate("fragmentsblock.field.fragment"),
+      description: translate("fragmentsblock.field.fragment_hint"),
       // The leading empty choice keeps the select honest: a select
       // whose options all name a fragment would show the first one as
       // chosen while the block still stores nothing.
       choices: [
-        ["", "— Choose a fragment —"],
+        ["", translate("fragmentsblock.choose_fragment")],
         ...listFragments(config).map((record) => [
           record.id,
           record.title
         ])
       ]
     },
-    blockWidth: { ...BLOCK_WIDTH_FIELD }
+    blockWidth: blockWidthField()
   };
   const background = backgroundField(args?.data ?? {});
   if (background) {
@@ -198,7 +222,7 @@ function FragmentSchema(args) {
     fieldsets: [
       {
         id: "default",
-        title: "Default",
+        title: translate("fragmentsblock.fieldset.default"),
         fields
       }
     ],
@@ -237,6 +261,7 @@ export {
   getFragmentsLoadError,
   listFragments,
   loadFragments,
+  locales,
   registerFragment,
   renderFragmentHtml
 };

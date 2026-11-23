@@ -1,6 +1,7 @@
 import config from '@plone/registry';
 import { getStyleFieldDefinitionsFromRegistry } from '@plone/helpers';
 import { listFragments } from './fragments';
+import { translate } from './i18n';
 
 // Aurora *style fields*: a schema property marked `styleField: true` is
 // resolved by StyleFieldsKit into inline CSS custom properties plus a
@@ -15,14 +16,14 @@ import { listFragments } from './fragments';
 // fragment is a piece of a design, not a design, so its placement — a
 // full-bleed divider, a narrow contact box — belongs to the page it sits
 // on, not to the file.
-const BLOCK_WIDTH_FIELD = {
-  title: 'Block width',
+const blockWidthField = () => ({
+  title: translate('fragmentsblock.field.block_width'),
   widget: 'width',
   // The width nodes already render at when they carry none, so adding the
   // control leaves every existing fragment block exactly where it was.
   default: 'default',
   styleField: true,
-};
+});
 
 // Backgrounds are the host's palette, not ours: the author picks a *named*
 // slot and the theme owns what it looks like. Reading the definitions the
@@ -45,7 +46,7 @@ function backgroundField(data: Record<string, unknown>) {
   // rather than a select whose every option resolves to nothing.
   if (!choices.length) return null;
   return {
-    title: 'Background',
+    title: translate('fragmentsblock.field.background'),
     choices,
     // Only the conventional neutral slot may be a default; anything else
     // would paint every fragment block ever inserted. A palette without
@@ -65,20 +66,20 @@ export function FragmentSchema(args?: { data?: Record<string, unknown> }) {
   const fields = ['fragment', 'blockWidth'];
   const properties: Record<string, unknown> = {
     fragment: {
-      title: 'Fragment',
-      description: 'A registered design fragment, rendered as-is.',
+      title: translate('fragmentsblock.field.fragment'),
+      description: translate('fragmentsblock.field.fragment_hint'),
       // The leading empty choice keeps the select honest: a select
       // whose options all name a fragment would show the first one as
       // chosen while the block still stores nothing.
       choices: [
-        ['', '— Choose a fragment —'],
+        ['', translate('fragmentsblock.choose_fragment')],
         ...listFragments(config as any).map((record) => [
           record.id,
           record.title,
         ]),
       ],
     },
-    blockWidth: { ...BLOCK_WIDTH_FIELD },
+    blockWidth: blockWidthField(),
   };
 
   const background = backgroundField(args?.data ?? {});
@@ -92,7 +93,7 @@ export function FragmentSchema(args?: { data?: Record<string, unknown> }) {
     fieldsets: [
       {
         id: 'default',
-        title: 'Default',
+        title: translate('fragmentsblock.fieldset.default'),
         fields,
       },
     ],

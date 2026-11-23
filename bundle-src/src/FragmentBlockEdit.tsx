@@ -1,7 +1,15 @@
 import config from '@plone/registry';
 import type { BlockEditProps } from './types';
+import { translate } from './i18n';
 import FragmentBlockView from './FragmentBlockView';
 import { getFragment, getFragmentsLoadError } from './fragments';
+
+/** The editor-only stand-in for a fragment the canvas cannot show. */
+const Placeholder = ({ note }: { note: string }) => (
+  <div className="block-fragment block-fragment-placeholder">
+    <p className="fragment-note">{note}</p>
+  </div>
+);
 
 // The picker itself is the sidebar's schema-driven Choice field; the edit
 // surface only mirrors the public rendering, plus honest placeholders for
@@ -10,28 +18,15 @@ import { getFragment, getFragmentsLoadError } from './fragments';
 const FragmentBlockEdit = (props: BlockEditProps) => {
   const { data } = props;
   if (!data.fragment) {
-    return (
-      <div className="block-fragment block-fragment-placeholder">
-        <p className="fragment-note">
-          Choose a fragment in the block settings.
-        </p>
-      </div>
-    );
+    return <Placeholder note={translate('fragmentsblock.note.none_chosen')} />;
   }
   if (!getFragment(config as any, data.fragment)) {
-    return (
-      <div className="block-fragment block-fragment-placeholder">
-        <p className="fragment-note">
-          {getFragmentsLoadError()
-            ? 'The fragment list could not be loaded from the server, so ' +
-              'this fragment cannot be shown here. Reload the page to try ' +
-              'again; the published page is not affected.'
-            : `The fragment “${String(data.fragment)}” is not registered — ` +
-              'its add-on may be uninstalled. The published page renders ' +
-              'nothing here.'}
-        </p>
-      </div>
-    );
+    const note = getFragmentsLoadError()
+      ? translate('fragmentsblock.note.load_failed')
+      : translate('fragmentsblock.note.not_registered', {
+          id: String(data.fragment),
+        });
+    return <Placeholder note={note} />;
   }
   return <FragmentBlockView {...props} isEditMode />;
 };
