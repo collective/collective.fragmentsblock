@@ -1,0 +1,19 @@
+{
+  "fragmentsblock": {
+    "fieldset": {
+      "default": "Default"
+    },
+    "field": {
+      "fragment": "Fragment",
+      "fragment_hint": "A registered design fragment, rendered as-is.",
+      "block_width": "Block width",
+      "background": "Background"
+    },
+    "choose_fragment": "— Choose a fragment —",
+    "note": {
+      "none_chosen": "Choose a fragment in the block settings.",
+      "load_failed": "The fragment list could not be loaded from the server, so this fragment cannot be shown here. Reload the page to try again; the published page is not affected.",
+      "not_registered": "The fragment “{{id}}” is not registered — its add-on may be uninstalled. The published page renders nothing here."
+    }
+  }
+}

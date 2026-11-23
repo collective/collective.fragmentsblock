@@ -1,0 +1,19 @@
+{
+  "fragmentsblock": {
+    "fieldset": {
+      "default": "Standard"
+    },
+    "field": {
+      "fragment": "Fragment",
+      "fragment_hint": "Ein registriertes Design-Fragment, das unverändert ausgegeben wird.",
+      "block_width": "Blockbreite",
+      "background": "Hintergrund"
+    },
+    "choose_fragment": "— Fragment wählen —",
+    "note": {
+      "none_chosen": "Wählen Sie in den Block-Einstellungen ein Fragment.",
+      "load_failed": "Die Fragmentliste konnte nicht vom Server geladen werden, daher kann dieses Fragment hier nicht angezeigt werden. Laden Sie die Seite neu, um es erneut zu versuchen; die veröffentlichte Seite ist nicht betroffen.",
+      "not_registered": "Das Fragment „{{id}}“ ist nicht registriert — sein Add-on wurde möglicherweise deinstalliert. Die veröffentlichte Seite zeigt hier nichts an."
+    }
+  }
+}
