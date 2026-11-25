@@ -3,6 +3,15 @@
 Judgement calls a reviewer checks by reading a change. Formatting, lint and
 types belong to the tools.
 
+## The block styles its own markup
+
+Classes carry the `block-fragment` prefix, `fragment-note` apart, and are styled in `bundle-src/src/styles.css`.
+Editor utilities appear only as class strings copied verbatim from a host
+widget. Any other size or layout goes in the stylesheet, or in an inline
+style on sidebar markup, since Aurora proper renders the sidebar outside the
+stylesheet's scope roots (contract §6.5). `test/borrowed-utilities.test.ts`
+checks the borrowed ones.
+
 ## A GenericSetup profile change comes with an upgrade step
 
 Any change under `profiles/` (registry.xml, types, workflows, catalog,
