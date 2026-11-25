@@ -17,6 +17,7 @@ from plone.app.testing import IntegrationTesting
 from plone.app.testing import PloneSandboxLayer
 from plone.app.testing import SITE_OWNER_NAME
 from plone.app.testing import SITE_OWNER_PASSWORD
+from plone.blicca.auroraeditor.testing import PLONE_BLICCA_AURORAEDITOR_BROWSER_FIXTURE
 from plone.testing.zope import WSGI_SERVER_FIXTURE
 
 import collective.fragmentsblock
@@ -61,6 +62,31 @@ FUNCTIONAL_TESTING = FunctionalTesting(
 ACCEPTANCE_TESTING = FunctionalTesting(
     bases=(FIXTURE, WSGI_SERVER_FIXTURE),
     name="CollectiveFragmentsblockLayer:AcceptanceTesting",
+)
+
+
+class FragmentsblockE2ELayer(PloneSandboxLayer):
+    """The add-on on top of the Aurora editor's browser fixture.
+
+    The fixture's fragments (`tests/fixture.zcml`) give the block real
+    fragments to pick, as the installed-blocks script requires.
+    """
+
+    defaultBases = (PLONE_BLICCA_AURORAEDITOR_BROWSER_FIXTURE,)
+
+    def setUpZope(self, app, configurationContext):
+        self.loadZCML(package=collective.fragmentsblock)
+        self.loadZCML(package=collective.fragmentsblock.tests, name="fixture.zcml")
+
+    def setUpPloneSite(self, portal):
+        self.applyProfile(portal, "collective.fragmentsblock:default")
+
+
+FRAGMENTSBLOCK_E2E_FIXTURE = FragmentsblockE2ELayer()
+
+FRAGMENTSBLOCK_E2E_TESTING = FunctionalTesting(
+    bases=(FRAGMENTSBLOCK_E2E_FIXTURE, WSGI_SERVER_FIXTURE),
+    name="CollectiveFragmentsblockLayer:E2ETesting",
 )
 
 
