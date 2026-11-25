@@ -151,6 +151,16 @@ Python tests:
 uv run --extra test pytest
 ```
 
+The browser test starts its own Plone with a plone.app.testing layer and the
+Aurora editor's browser fixture, and drives Chrome with Playwright. It does not
+use a running site:
+
+```shell
+uv run --frozen --extra test invoke e2e
+```
+
+It needs `pnpm` and Chrome or Chromium; the output goes to `var/test-logs/`.
+
 ## License
 
 GPLv2 for the Python package, MIT for the npm package.

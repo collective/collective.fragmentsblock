@@ -2,6 +2,8 @@
 
 ## 1.0.0a7 (unreleased)
 
+- The browser test runs in this add-on's own Plone (`invoke e2e`) with the
+  test fragments as the block's choices. It no longer needs an outside site.
 - The editor half is linted: `pnpm lint` fails on literal JSX text and on a
   literal `aria-label`, `alt`, `placeholder` or `title`. Tests fail when a
   sidebar word does not come from the catalog, and when the German and
