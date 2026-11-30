@@ -22,7 +22,7 @@ def main_region(value):
 def set_blocks(obj, value):
     alsoProvides(obj, IBlocks)
     obj.blocks = main_region(value)
-    obj.blocks_layout = {"items": [MAIN_REGION]}
+    obj.blocks_layout = {"items": []}
 
 
 def fragment_node(fragment_id, variables=None):
