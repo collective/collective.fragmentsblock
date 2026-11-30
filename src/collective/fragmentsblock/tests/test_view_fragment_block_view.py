@@ -4,8 +4,8 @@ import pytest
 from plone import api
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_ID
-from plone.blicca.auroraeditor import SOMERSAULT_BLOCK_TYPE
+from plone.blicca.auroraeditor import MAIN_REGION
+from plone.blicca.auroraeditor import PLATE_TYPE
 from plone.blicca.auroraeditor.interfaces import IPloneBliccaAuroraeditorLayer
 from plone.restapi.behaviors import IBlocks
 from zope.component import getMultiAdapter
@@ -15,14 +15,14 @@ from collective.fragmentsblock.interfaces import ICollectiveFragmentsblockLayer
 from collective.fragmentsblock.testing import INTEGRATION_TESTING
 
 
-def somersault(value):
-    return {SOMERSAULT_BLOCK_ID: {"@type": SOMERSAULT_BLOCK_TYPE, "value": value}}
+def main_region(value):
+    return {MAIN_REGION: {"@type": PLATE_TYPE, "value": value}}
 
 
 def set_blocks(obj, value):
     alsoProvides(obj, IBlocks)
-    obj.blocks = somersault(value)
-    obj.blocks_layout = {"items": [SOMERSAULT_BLOCK_ID]}
+    obj.blocks = main_region(value)
+    obj.blocks_layout = {"items": []}
 
 
 def fragment_node(fragment_id, variables=None):

@@ -27,7 +27,7 @@ dependencies = [
     # 1.0.0a4 checks block add-ons by the names their bundles import and
     # drops block_api from the registration record (ADR 0024); upgrade
     # step 1003 deletes this add-on's own orphaned record.
-    "plone.blicca.auroraeditor>=1.0.0a4",
+    "plone.blicca.auroraeditor>=2.0.0a1",
     "plone.restapi",
 ]
 
