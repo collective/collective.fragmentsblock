@@ -3,6 +3,11 @@
 ## 1.0.0a8 (unreleased)
 
 
+- Read a block's background from the `data-style-background-color` attribute
+  that the editor writes on the block wrapper, not from the class
+  `has--backgroundColor--<id>`. Requires a `plone.blicca.auroraeditor` with
+  the `block_style_fields` record. The Background choices, with None first,
+  now come from the editor and that record, not from this block's schema.
 - Tests and e2e fixtures store the page body the way the editor now does:
   in the `main` region with `"@type": "plate"`, not in `__somersault__`,
   and keep the region out of `blocks_layout`. Requires

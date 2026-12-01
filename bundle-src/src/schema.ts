@@ -26,10 +26,11 @@ const blockWidthField = () => ({
 });
 
 // Backgrounds are the host's palette, not ours: the author picks a *named*
-// slot and the theme owns what it looks like. Reading the definitions the
-// host registered (rather than hardcoding a list) is also the only honest
-// option — an unknown value resolves to no style, so a slot this block
-// invented would render as nothing.
+// slot and the theme owns what it looks like. The field is declared without
+// choices or a default; the editor fills in "None" first, the registered
+// definitions and the neutral default from the `block_style_fields` record.
+// We only ask for the definitions to leave the control out of a host that
+// registers no backgrounds.
 const BACKGROUND_FIELD_NAME = 'backgroundColor';
 
 function backgroundField(data: Record<string, unknown>) {
@@ -39,20 +40,9 @@ function backgroundField(data: Record<string, unknown>) {
     // own data so one that does sees this block rather than a blank.
     { data, blockType: 'fragment', fieldName: BACKGROUND_FIELD_NAME },
   );
-  const choices = definitions
-    .filter((definition) => typeof definition?.name === 'string')
-    .map((definition) => [definition.name, definition.label || definition.name]);
-  // A host that registers no palette (Aurora proper today) gets no field
-  // rather than a select whose every option resolves to nothing.
-  if (!choices.length) return null;
+  if (!definitions.length) return null;
   return {
     title: translate('fragmentsblock.field.background'),
-    choices,
-    // Only the conventional neutral slot may be a default; anything else
-    // would paint every fragment block ever inserted. A palette without
-    // one gets no default at all — an unresolvable value contributes no
-    // style, which is the same "unpainted" the neutral slot means.
-    ...(choices.some(([name]) => name === 'none') ? { default: 'none' } : {}),
     styleField: true,
   };
 }

@@ -180,16 +180,9 @@ function backgroundField(data) {
     // own data so one that does sees this block rather than a blank.
     { data, blockType: "fragment", fieldName: BACKGROUND_FIELD_NAME }
   );
-  const choices = definitions.filter((definition) => typeof definition?.name === "string").map((definition) => [definition.name, definition.label || definition.name]);
-  if (!choices.length) return null;
+  if (!definitions.length) return null;
   return {
     title: translate("fragmentsblock.field.background"),
-    choices,
-    // Only the conventional neutral slot may be a default; anything else
-    // would paint every fragment block ever inserted. A palette without
-    // one gets no default at all — an unresolvable value contributes no
-    // style, which is the same "unpainted" the neutral slot means.
-    ...choices.some(([name]) => name === "none") ? { default: "none" } : {},
     styleField: true
   };
 }

@@ -111,7 +111,8 @@ class TestFragmentBlockRendering:
         node["backgroundColor"] = "grey"
         set_blocks(self.page, [node])
         html = self._render(self.page)
-        assert "has--backgroundColor--grey" in html
+        assert 'data-style-background-color="grey"' in html
+        assert "has--backgroundColor--" not in html
 
     def test_traversal_shaped_id_renders_placeholder(self):
         set_blocks(self.page, [fragment_node("../conftest")])
