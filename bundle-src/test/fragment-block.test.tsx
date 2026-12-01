@@ -243,13 +243,10 @@ describe('style fields', () => {
     await install(config);
     const schema = (config as any).blocks.blocksConfig.fragment.blockSchema();
     expect(schema.fieldsets[0].fields).toContain('backgroundColor');
+    // The editor fills the choices and the default from its
+    // `block_style_fields` record, so the schema declares neither.
     expect(schema.properties.backgroundColor).toEqual({
       title: 'Background',
-      choices: [
-        ['none', 'None'],
-        ['grey', 'Grey'],
-      ],
-      default: 'none',
       styleField: true,
     });
   });
@@ -261,20 +258,11 @@ describe('style fields', () => {
     expect(schema.properties.backgroundColor).toBeUndefined();
   });
 
-  it('only ever defaults to the neutral slot', async () => {
-    // Any other default would paint every fragment block ever inserted; a
-    // palette without a `none` gets no default, and an unresolved value
-    // contributes no style — which is the same unpainted block.
-    (config as any).registerUtility({
-      type: 'styleFieldDefinition',
-      name: 'backgroundColor',
-      method: () => [{ name: 'grey', label: 'Grey', style: {} }],
-    });
+  it('leaves the choices and the default to the editor', async () => {
+    registerBackgroundPalette();
     await install(config);
     const schema = (config as any).blocks.blocksConfig.fragment.blockSchema();
-    expect(schema.properties.backgroundColor.choices).toEqual([
-      ['grey', 'Grey'],
-    ]);
+    expect(schema.properties.backgroundColor).not.toHaveProperty('choices');
     expect(schema.properties.backgroundColor).not.toHaveProperty('default');
   });
 
@@ -284,7 +272,7 @@ describe('style fields', () => {
     await install(config);
     registerBackgroundPalette();
     const schema = (config as any).blocks.blocksConfig.fragment.blockSchema();
-    expect(schema.properties.backgroundColor.choices).toHaveLength(2);
+    expect(schema.properties.backgroundColor).toBeDefined();
   });
 });
 

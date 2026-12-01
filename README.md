@@ -93,8 +93,9 @@ The fragment renders immediately. Two more settings control placement:
 - **Block width**: `narrow`, `default`, `layout` or `full`. Defaults to
   `default`.
 - **Background**: a named colour slot from your theme's palette, such as
-  `Grey` or `Accent`. The field only appears if the theme registers a
-  palette.
+  `Grey` or `Accent`, or `None`. The choices come from the editor's
+  `block_style_fields` record, and the field only appears if the theme
+  registers a palette.
 
 Both paint the block wrapper around the fragment, not the fragment itself.
 

@@ -31,19 +31,18 @@ const keysOf = (catalog: Catalog, prefix = ''): string[] =>
 
 /**
  * Every word a fieldset or field shows: titles, hints, placeholders and the
- * labels of choices (`[value, label]`). The background choices are the
- * host's palette, not ours, so they stay out. The schema's own `title` is
+ * labels of choices (`[value, label]`). The schema's own `title` is
  * the block's name, not a form word.
  */
 function formWords(form: ReturnType<typeof FragmentSchema>): string[] {
   const properties = Object.entries(form.properties as Record<string, any>);
   return [
     ...form.fieldsets.map((fieldset) => fieldset.title),
-    ...properties.flatMap(([name, property]) => [
+    ...properties.flatMap(([, property]) => [
       property.title,
       property.description,
       property.placeholder,
-      ...(name === 'backgroundColor' ? [] : property.choices ?? []).map(
+      ...(property.choices ?? []).map(
         ([, label]: [string, string]) => label,
       ),
     ]),
