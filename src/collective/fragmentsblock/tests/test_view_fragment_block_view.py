@@ -93,7 +93,7 @@ class TestFragmentBlockRendering:
         html = self._render(self.page)
         assert "block-fragment-unresolved" in html
 
-    # Width and background are Aurora style fields: the editor and plate.py
+    # Width and theme are Aurora style fields: the editor and plate.py
     # stamp them on the wrapping .block element generically, so neither the
     # block's view components nor @@aurora-block-fragment touch them. These
     # two pin that the generic path really does reach a fragment block —
@@ -106,12 +106,12 @@ class TestFragmentBlockRendering:
         assert "has--block-width--full" in html
         assert "--block-width: 100%" in html
 
-    def test_background_reaches_the_wrapper(self):
+    def test_theme_reaches_the_wrapper(self):
         node = fragment_node("contact-box")
-        node["backgroundColor"] = "grey"
+        node["theme"] = "grey"
         set_blocks(self.page, [node])
         html = self._render(self.page)
-        assert 'data-style-background-color="grey"' in html
+        assert 'data-style-theme="grey"' in html
         assert "has--backgroundColor--" not in html
 
     def test_traversal_shaped_id_renders_placeholder(self):

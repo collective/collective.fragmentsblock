@@ -7,7 +7,7 @@
       "fragment": "Fragment",
       "fragment_hint": "Ein registriertes Design-Fragment, das unverändert ausgegeben wird.",
       "block_width": "Blockbreite",
-      "background": "Hintergrund"
+      "theme": "Theme"
     },
     "choose_fragment": "— Fragment wählen —",
     "note": {

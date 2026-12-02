@@ -56,7 +56,7 @@ describe('the catalog', () => {
     editorIn('cimode');
     (config as any).registerUtility({
       type: 'styleFieldDefinition',
-      name: 'backgroundColor',
+      name: 'theme',
       method: () => [{ name: 'none', label: 'None', style: {} }],
     });
     const words = formWords(FragmentSchema());
