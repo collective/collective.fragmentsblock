@@ -25,24 +25,24 @@ const blockWidthField = () => ({
   styleField: true,
 });
 
-// Backgrounds are the host's palette, not ours: the author picks a *named*
+// Themes are the host's palette, not ours: the author picks a *named*
 // slot and the theme owns what it looks like. The field is declared without
 // choices or a default; the editor fills in "None" first, the registered
 // definitions and the neutral default from the `block_style_fields` record.
 // We only ask for the definitions to leave the control out of a host that
-// registers no backgrounds.
-const BACKGROUND_FIELD_NAME = 'backgroundColor';
+// registers no themes.
+const THEME_FIELD_NAME = 'theme';
 
-function backgroundField(data: Record<string, unknown>) {
+function themeField(data: Record<string, unknown>) {
   const definitions = getStyleFieldDefinitionsFromRegistry(
-    BACKGROUND_FIELD_NAME,
+    THEME_FIELD_NAME,
     // A definition factory MAY vary its palette by block; pass the block's
     // own data so one that does sees this block rather than a blank.
-    { data, blockType: 'fragment', fieldName: BACKGROUND_FIELD_NAME },
+    { data, blockType: 'fragment', fieldName: THEME_FIELD_NAME },
   );
   if (!definitions.length) return null;
   return {
-    title: translate('fragmentsblock.field.background'),
+    title: translate('fragmentsblock.field.theme'),
     styleField: true,
   };
 }
@@ -50,7 +50,7 @@ function backgroundField(data: Record<string, unknown>) {
 // blockSchema may be a function; Aurora consumes it lazily when building
 // the sidebar form (contract §1.3), i.e. after every add-on's install has
 // registered its fragments — so the choices enumerate the full registry.
-// The background palette is read on the same lazy path, and for the same
+// The theme palette is read on the same lazy path, and for the same
 // reason: the host registers its definitions during bootstrap.
 export function FragmentSchema(args?: { data?: Record<string, unknown> }) {
   const fields = ['fragment', 'blockWidth'];
@@ -72,10 +72,10 @@ export function FragmentSchema(args?: { data?: Record<string, unknown> }) {
     blockWidth: blockWidthField(),
   };
 
-  const background = backgroundField(args?.data ?? {});
-  if (background) {
-    fields.push(BACKGROUND_FIELD_NAME);
-    properties[BACKGROUND_FIELD_NAME] = background;
+  const theme = themeField(args?.data ?? {});
+  if (theme) {
+    fields.push(THEME_FIELD_NAME);
+    properties[THEME_FIELD_NAME] = theme;
   }
 
   return {

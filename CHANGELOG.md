@@ -3,6 +3,10 @@
 ## 1.0.0a8 (unreleased)
 
 
+- Rename the block background style field to `theme`: the schema field, the
+  stored block value and the wrapper attribute `data-style-theme`. Requires
+  a `plone.blicca.auroraeditor` with upgrade step 1014, which moves stored
+  `backgroundColor` values on every page; this add-on needs no migration.
 - Read a block's background from the `data-style-background-color` attribute
   that the editor writes on the block wrapper, not from the class
   `has--backgroundColor--<id>`. Requires a `plone.blicca.auroraeditor` with

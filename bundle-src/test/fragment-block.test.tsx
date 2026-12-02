@@ -50,12 +50,12 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-// The host's background palette: a `styleFieldDefinition` utility named
+// The host's theme palette: a `styleFieldDefinition` utility named
 // after the style field (Blicca registers exactly this in its bootstrap).
-const registerBackgroundPalette = () =>
+const registerThemePalette = () =>
   (config as any).registerUtility({
     type: 'styleFieldDefinition',
-    name: 'backgroundColor',
+    name: 'theme',
     method: () => [
       { name: 'none', label: 'None', style: {} },
       { name: 'grey', label: 'Grey', style: { '--block-background': '#eee' } },
@@ -238,41 +238,41 @@ describe('style fields', () => {
     ).toBeUndefined();
   });
 
-  it('offers the background slots the host registered', async () => {
-    registerBackgroundPalette();
+  it('offers the theme slots the host registered', async () => {
+    registerThemePalette();
     await install(config);
     const schema = (config as any).blocks.blocksConfig.fragment.blockSchema();
-    expect(schema.fieldsets[0].fields).toContain('backgroundColor');
+    expect(schema.fieldsets[0].fields).toContain('theme');
     // The editor fills the choices and the default from its
     // `block_style_fields` record, so the schema declares neither.
-    expect(schema.properties.backgroundColor).toEqual({
-      title: 'Background',
+    expect(schema.properties.theme).toEqual({
+      title: 'Theme',
       styleField: true,
     });
   });
 
-  it('omits the background field when the host registers no palette', async () => {
+  it('omits the theme field when the host registers no palette', async () => {
     await install(config);
     const schema = (config as any).blocks.blocksConfig.fragment.blockSchema();
-    expect(schema.fieldsets[0].fields).not.toContain('backgroundColor');
-    expect(schema.properties.backgroundColor).toBeUndefined();
+    expect(schema.fieldsets[0].fields).not.toContain('theme');
+    expect(schema.properties.theme).toBeUndefined();
   });
 
   it('leaves the choices and the default to the editor', async () => {
-    registerBackgroundPalette();
+    registerThemePalette();
     await install(config);
     const schema = (config as any).blocks.blocksConfig.fragment.blockSchema();
-    expect(schema.properties.backgroundColor).not.toHaveProperty('choices');
-    expect(schema.properties.backgroundColor).not.toHaveProperty('default');
+    expect(schema.properties.theme).not.toHaveProperty('choices');
+    expect(schema.properties.theme).not.toHaveProperty('default');
   });
 
   it('reads the palette lazily, not at install time', async () => {
     // The host bootstraps before add-on installs today, but the picker is
     // built lazily for the same reason and both must survive the reverse.
     await install(config);
-    registerBackgroundPalette();
+    registerThemePalette();
     const schema = (config as any).blocks.blocksConfig.fragment.blockSchema();
-    expect(schema.properties.backgroundColor).toBeDefined();
+    expect(schema.properties.theme).toBeDefined();
   });
 });
 
