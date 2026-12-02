@@ -2,11 +2,11 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import config from "@plone/registry";
 import { getI18n } from "react-i18next";
 import { getStyleFieldDefinitionsFromRegistry } from "@plone/helpers";
-const fragmentsblock$1 = { "fieldset": { "default": "Standard" }, "field": { "fragment": "Fragment", "fragment_hint": "Ein registriertes Design-Fragment, das unverändert ausgegeben wird.", "block_width": "Blockbreite", "background": "Hintergrund" }, "choose_fragment": "— Fragment wählen —", "note": { "none_chosen": "Wählen Sie in den Block-Einstellungen ein Fragment.", "load_failed": "Die Fragmentliste konnte nicht vom Server geladen werden, daher kann dieses Fragment hier nicht angezeigt werden. Laden Sie die Seite neu, um es erneut zu versuchen; die veröffentlichte Seite ist nicht betroffen.", "not_registered": "Das Fragment „{{id}}“ ist nicht registriert — sein Add-on wurde möglicherweise deinstalliert. Die veröffentlichte Seite zeigt hier nichts an." } };
+const fragmentsblock$1 = { "fieldset": { "default": "Standard" }, "field": { "fragment": "Fragment", "fragment_hint": "Ein registriertes Design-Fragment, das unverändert ausgegeben wird.", "block_width": "Blockbreite", "theme": "Theme" }, "choose_fragment": "— Fragment wählen —", "note": { "none_chosen": "Wählen Sie in den Block-Einstellungen ein Fragment.", "load_failed": "Die Fragmentliste konnte nicht vom Server geladen werden, daher kann dieses Fragment hier nicht angezeigt werden. Laden Sie die Seite neu, um es erneut zu versuchen; die veröffentlichte Seite ist nicht betroffen.", "not_registered": "Das Fragment „{{id}}“ ist nicht registriert — sein Add-on wurde möglicherweise deinstalliert. Die veröffentlichte Seite zeigt hier nichts an." } };
 const de = {
   fragmentsblock: fragmentsblock$1
 };
-const fragmentsblock = { "fieldset": { "default": "Default" }, "field": { "fragment": "Fragment", "fragment_hint": "A registered design fragment, rendered as-is.", "block_width": "Block width", "background": "Background" }, "choose_fragment": "— Choose a fragment —", "note": { "none_chosen": "Choose a fragment in the block settings.", "load_failed": "The fragment list could not be loaded from the server, so this fragment cannot be shown here. Reload the page to try again; the published page is not affected.", "not_registered": "The fragment “{{id}}” is not registered — its add-on may be uninstalled. The published page renders nothing here." } };
+const fragmentsblock = { "fieldset": { "default": "Default" }, "field": { "fragment": "Fragment", "fragment_hint": "A registered design fragment, rendered as-is.", "block_width": "Block width", "theme": "Theme" }, "choose_fragment": "— Choose a fragment —", "note": { "none_chosen": "Choose a fragment in the block settings.", "load_failed": "The fragment list could not be loaded from the server, so this fragment cannot be shown here. Reload the page to try again; the published page is not affected.", "not_registered": "The fragment “{{id}}” is not registered — its add-on may be uninstalled. The published page renders nothing here." } };
 const en = {
   fragmentsblock
 };
@@ -172,17 +172,17 @@ const blockWidthField = () => ({
   default: "default",
   styleField: true
 });
-const BACKGROUND_FIELD_NAME = "backgroundColor";
-function backgroundField(data) {
+const THEME_FIELD_NAME = "theme";
+function themeField(data) {
   const definitions = getStyleFieldDefinitionsFromRegistry(
-    BACKGROUND_FIELD_NAME,
+    THEME_FIELD_NAME,
     // A definition factory MAY vary its palette by block; pass the block's
     // own data so one that does sees this block rather than a blank.
-    { data, blockType: "fragment", fieldName: BACKGROUND_FIELD_NAME }
+    { data, blockType: "fragment", fieldName: THEME_FIELD_NAME }
   );
   if (!definitions.length) return null;
   return {
-    title: translate("fragmentsblock.field.background"),
+    title: translate("fragmentsblock.field.theme"),
     styleField: true
   };
 }
@@ -205,10 +205,10 @@ function FragmentSchema(args) {
     },
     blockWidth: blockWidthField()
   };
-  const background = backgroundField(args?.data ?? {});
-  if (background) {
-    fields.push(BACKGROUND_FIELD_NAME);
-    properties[BACKGROUND_FIELD_NAME] = background;
+  const theme = themeField(args?.data ?? {});
+  if (theme) {
+    fields.push(THEME_FIELD_NAME);
+    properties[THEME_FIELD_NAME] = theme;
   }
   return {
     title: "Fragment",
