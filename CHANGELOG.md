@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0a8 (unreleased)
+## 1.0.0a8 (2026-12-03)
 
 
 - Rename the block background style field to `theme`: the schema field, the
